@@ -370,6 +370,9 @@
       .sys-note{ background:var(--turq-soft); border:1px solid rgba(42,193,184,.35); border-radius:12px; padding:10px 12px; margin-top:12px; color:var(--navy); }
       .confirm-note{ margin:16px 0 0; color:var(--muted); font-weight:700; font-size:.98rem; }
       .confirm-note b{ color:var(--navy); }
+      /* La tarjeta verde ahora vive dentro del bloque «Así mandas tu reservación» */
+      .send-example{ max-width:660px; }
+      .sys-wrap{ margin-top:22px; max-width:660px; }
       @media (max-width:760px){ .confirm-split{ grid-template-columns:1fr; } .sys-list dt{ flex-basis:46%; } }
 
       /* your money */
@@ -820,56 +823,31 @@
 
           <div class="send-block">
             <h3>Así mandas tu reservación</h3>
-            <p class="send-sub">Ya sea en un solo mensaje o con tus cupones.</p>
-            <p class="send-alt" style="margin-bottom:18px">Manda tu reservación en un solo mensaje o con tus cupones, y <b>explica tu balance: si ya incluye el impuesto de muelle y la transportación, o si es más impuestos.</b></p>
-            <div class="send-grid">
-              <div class="wa-chat" aria-label="Ejemplo de mensaje único de reservación por WhatsApp">
-                <div class="wa-bubble">
-                  <p>Hola, les mando mi reservación:<br />
-                  Catamarán 10:30 AM<br />
-                  Fecha: sábado 31 de mayo<br />
-                  Personas: 3<br />
-                  Nombre: María Ejemplo<br />
-                  Hotel: Hotel Ejemplo<br />
-                  Transporte: desde Cancún<br />
-                  Balance: $2,000 MXN, incluye impuesto de muelle y transportación.</p>
-                  <div class="wa-meta"><span>10:04</span><span class="ticks">✓✓</span></div>
-                </div>
-              </div>
-              <div>
-                <p class="send-alt">O adjunta tus cupones <b>y nosotros la armamos</b>.</p>
-                <p class="send-alt" style="margin-top:14px">Si tu balance no los incluye, escríbelo así: <b>Balance: $2,000 MXN + impuestos.</b></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="confirm-split">
-            <article class="conf-card wa" aria-label="Formato de confirmación por WhatsApp">
+            <p class="send-sub">En un solo mensaje con estos datos mínimos, o con los cupones de tu agencia.</p>
+            <p class="send-alt" style="margin-bottom:18px">Y <b>explica tu balance: si ya incluye el impuesto de muelle y la transportación, o si es más impuestos.</b></p>
+            <article class="conf-card wa send-example" aria-label="Ejemplo de cómo la agencia manda su reservación">
               <div class="conf-card-head">
-                <h4>Así llega la confirmación a tu grupo de WhatsApp</h4>
+                <h4>Así mandas tu reservación</h4>
                 <span class="tag on-green">EJEMPLO</span>
               </div>
               <div class="wa-body">
-                <p class="wa-title"><span>Confirmación</span><span>Catamarán 10:30 AM</span><span>Caribean Golden Tours</span></p>
+                <p class="wa-title">Reservación · Catamarán 10:30 AM · Caribean Golden</p>
                 <dl class="field-list">
-                  <div class="frow"><dt>Fecha de actividad</dt><dd>Sábado 31 de mayo</dd></div>
+                  <div class="frow"><dt>Fecha</dt><dd>Sábado 31 de mayo</dd></div>
                   <div class="frow"><dt>Personas</dt><dd>3</dd></div>
                   <div class="frow"><dt>Nombre</dt><dd>María Ejemplo</dd></div>
                   <div class="frow"><dt>Hotel</dt><dd>Hotel Ejemplo</dd></div>
+                  <div class="frow"><dt>Transporte</dt><dd>Desde Cancún</dd></div>
                   <div class="frow"><dt>Cupón</dt><dd>000</dd></div>
                   <div class="frow"><dt>Agencia</dt><dd>Dragon Viajero</dd></div>
-                  <div class="frow"><dt>Balance</dt><dd>$1,026.00 MXN</dd></div>
-                </dl>
-                <p class="balance-note wa-note">Tu confirmación respeta el balance que explicaste al reservar: si ya incluía el impuesto de muelle y la transportación, o si era más impuestos. En Viva Sailing no hay impuesto de muelle: ni con transportación ni sin transportación.</p>
-                <dl class="field-list" style="margin-top:10px">
-                  <div class="frow"><dt>Vendedor</dt><dd>Guillermo Navarro</dd></div>
-                  <div class="frow"><dt>Transporte</dt><dd>Sí</dd></div>
-                  <div class="frow"><dt>Pick up</dt><dd>09:10</dd></div>
-                  <div class="frow"><dt>Observaciones</dt><dd>Ninguna</dd></div>
+                  <div class="frow"><dt>Balance</dt><dd>$2,000 MXN — incluye impuesto de muelle y transportación</dd></div>
                 </dl>
               </div>
             </article>
+            <p class="send-alt" style="margin-top:18px">O adjunta tus cupones <b>y nosotros la armamos</b>.</p>
+          </div>
 
+          <div class="sys-wrap">
             <article class="conf-card sys" aria-label="Formato de confirmación en el sistema">
               <div class="conf-card-head">
                 <h4>Y así queda registrada tu reserva</h4>
@@ -891,7 +869,7 @@
                   <div class="srow"><dt>Representante</dt><dd>Guillermo Navarro</dd></div>
                   <div class="srow balance"><dt>Balance</dt><dd>$1,026.00 MXN</dd></div>
                 </dl>
-                <p class="balance-note sys-note">Tu confirmación respeta el balance que explicaste al reservar: si ya incluía el impuesto de muelle y la transportación, o si era más impuestos. En Viva Sailing no hay impuesto de muelle: ni con transportación ni sin transportación.</p>
+                <p class="balance-note sys-note">El balance queda registrado tal como lo explicaste al mandar tu reservación: si ya incluía el impuesto de muelle y la transportación, o si era más impuestos. En Viva Sailing no hay impuesto de muelle: ni con transportación ni sin transportación.</p>
               </div>
             </article>
           </div>
