@@ -254,7 +254,7 @@
       }
       .step h3{ margin:0 0 4px; font-family:"Fraunces",Georgia,serif; font-size:1.3rem; font-weight:700; }
       .step p{ margin:0; color:var(--muted); font-weight:700; font-size:.98rem; }
-      .wa-line{ font-weight:800; font-size:1.05rem; margin:0 0 14px; color:var(--navy); }
+      .wa-line{ font-weight:800; font-size:1.05rem; margin:0 0 14px; color:var(--navy); scroll-margin-top:14px; }
       .wa-line b{ color:var(--turq-dark); }
       form.reg{
         background:var(--white); color:var(--navy); border:1px solid var(--line); border-radius:var(--radius); padding:28px;
@@ -435,7 +435,7 @@
             <p>Afíliate hoy y tus <b>precios 2026</b> quedan protegidos <b>indefinidamente</b>.</p>
           </div>
           <div class="hero-actions">
-            <a class="btn-pill primary" href="#reg-form">Quiero afiliarme</a>
+            <a class="btn-pill primary" href="#registro" data-afiliarme>Quiero afiliarme</a>
             <button class="btn-pill share" type="button" data-share>Compartir esta página</button>
           </div>
         </div>
@@ -734,7 +734,7 @@
             <p>Aprendes el producto, te certificas con la red y empiezas a vender.</p>
           </div>
         </div>
-        <p class="wa-line">Al registrarte <b>envías tu solicitud</b> y <b>te creamos tu grupo de reservaciones</b>.</p>
+        <p class="wa-line" id="registro">Al registrarte <b>envías tu solicitud</b> y <b>te creamos tu grupo de reservaciones</b>.</p>
         <form class="reg" id="reg-form" novalidate>
           <label>Nombre de tu agencia
             <input name="agencia" type="text" autocomplete="organization" placeholder="Ej. Viajes del Caribe" required />
@@ -856,7 +856,7 @@
 
     <div class="cta">
       <div class="cta-inner">
-        <a href="#reg-form">Quiero afiliarme</a>
+        <a href="#registro" data-afiliarme>Quiero afiliarme</a>
         <button type="button" data-share>Compartir esta página</button>
       </div>
     </div>
@@ -915,6 +915,43 @@
           ok.classList.add('show');
           window.open('https://wa.me/529981964901?text=' + encodeURIComponent(msg), '_blank', 'noopener');
         });
+
+        /* «Quiero afiliarme» (hero y barra fija): aterriza EXACTO en el inicio
+           del registro — la línea de solicitud y el primer campo visibles —
+           y deja el primer campo listo para escribir. Las infografías de arriba
+           cargan durante el desplazamiento y mueven el destino, así que tras
+           bajar se verifica y corrige la posición hasta que queda clavada. */
+        var regTarget = document.getElementById('registro');
+        var firstField = form.querySelector('input[name="agencia"]');
+        function landOnForm(){
+          if(!regTarget) return;
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          regTarget.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+          var tries = 0;
+          setTimeout(function(){
+            var iv = setInterval(function(){
+              tries++;
+              var r = regTarget.getBoundingClientRect();
+              if(Math.abs(r.top - 14) > 6){
+                regTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+              }
+              if(tries >= 9){
+                clearInterval(iv);
+                if(firstField){
+                  try{ firstField.focus({ preventScroll: true }); }catch(err){ firstField.focus(); }
+                }
+              }
+            }, 160);
+          }, reduce ? 60 : 650);
+        }
+        var affLinks = document.querySelectorAll('[data-afiliarme]');
+        for(var a=0;a<affLinks.length;a++){
+          affLinks[a].addEventListener('click', function(e){
+            e.preventDefault();
+            try{ history.pushState(null, '', '#registro'); }catch(err){}
+            landOnForm();
+          });
+        }
 
         /* Visor de infografías: abre en grande, sin descarga automática.
            Al abrir empuja un estado al historial: el botón Atrás del navegador
