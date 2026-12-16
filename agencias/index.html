@@ -256,6 +256,21 @@
       .step p{ margin:0; color:var(--muted); font-weight:700; font-size:.98rem; }
       .wa-line{ font-weight:800; font-size:1.05rem; margin:0 0 14px; color:var(--navy); scroll-margin-top:14px; }
       .wa-line b{ color:var(--turq-dark); }
+      .wa-group-note{
+        background:var(--navy); color:#fff; border-radius:var(--radius);
+        padding:28px; margin:0 0 20px; box-shadow:var(--shadow);
+      }
+      .wa-group-note h3{ margin:0 0 6px; font-family:"Fraunces",Georgia,serif; font-size:clamp(1.4rem, 4vw, 1.7rem); font-weight:700; line-height:1.15; }
+      .wa-group-note h3 em{ font-style:italic; color:var(--turq); }
+      .wa-group-note .intro{ margin:0 0 16px; color:rgba(255,255,255,.82); font-weight:700; font-size:1rem; }
+      .wa-team{ display:flex; flex-wrap:wrap; gap:10px; margin:0 0 18px; }
+      .wa-team .member{
+        background:rgba(255,255,255,.08); border:1.5px solid var(--turq); color:#fff;
+        border-radius:999px; padding:10px 18px; font-weight:900; font-size:1.02rem;
+      }
+      .wa-group-note .hours{ margin:0; font-size:1.05rem; font-weight:800; line-height:1.45; }
+      .wa-group-note .group-text{ margin:0; font-size:clamp(1.12rem, 2.6vw, 1.3rem); font-weight:800; line-height:1.5; }
+      .wa-group-note .hours b{ color:var(--turq); }
       form.reg{
         background:var(--white); color:var(--navy); border:1px solid var(--line); border-radius:var(--radius); padding:28px;
         display:grid; grid-template-columns:1fr 1fr; gap:14px; box-shadow:var(--shadow);
@@ -725,8 +740,8 @@
           </div>
           <div class="step">
             <div class="big">3</div>
-            <h3>Creamos tu grupo</h3>
-            <p>El equipo crea tu grupo de reservaciones <b>«Tu agencia / ISR»</b> y te agrega. Ahí te presentamos al Chat Center, que atiende tus reservas de <b>7:00 a 23:00</b>.</p>
+            <h3>Te agregan a tu grupo de WhatsApp</h3>
+            <p>Después de afiliarte te agregarán a un grupo de WhatsApp. Ahí estaremos atendiéndote nuestro equipo de Reservaciones, Transportación y Monitoreo, disponibles de 7 AM a 11 PM, incluyendo gerencia, auditoría y yo personalmente.</p>
           </div>
           <div class="step">
             <div class="big">4</div>
@@ -735,6 +750,9 @@
           </div>
         </div>
         <p class="wa-line" id="registro">Al registrarte <b>envías tu solicitud</b> y <b>te creamos tu grupo de reservaciones</b>.</p>
+        <div class="wa-group-note">
+          <p class="group-text">Después de afiliarte te agregarán a un grupo de WhatsApp. Ahí estaremos atendiéndote nuestro equipo de Reservaciones, Transportación y Monitoreo, disponibles de 7 AM a 11 PM, incluyendo gerencia, auditoría y yo personalmente.</p>
+        </div>
         <form class="reg" id="reg-form" novalidate>
           <label>Nombre de tu agencia
             <input name="agencia" type="text" autocomplete="organization" placeholder="Ej. Viajes del Caribe" required />
