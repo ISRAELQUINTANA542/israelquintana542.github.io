@@ -11,9 +11,11 @@
     <meta property="og:description" content="Afíliate como agencia a ICONNECTIONS CANCÚN y vende Isla Mujeres con el operador directo. Regístrate hoy y protege tus precios 2026 indefinidamente." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://quintanaai.com/agencias" />
+    
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ICONNECTIONS CANCÚN — Registro de agencias" />
     <meta name="twitter:description" content="Afíliate como agencia a ICONNECTIONS CANCÚN y vende Isla Mujeres con el operador directo. Regístrate hoy y protege tus precios 2026 indefinidamente." />
+    
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600;1,9..144,700&family=Manrope:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -920,6 +922,8 @@
 
     <script>
       (function(){
+        var _q = new URLSearchParams(window.location.search);
+        var origenCaptura = _q.get('o') || _q.get('origen') || 'directo';
         var adultos = document.getElementById('c-adultos');
         var precio  = document.getElementById('c-precio');
         var out     = document.getElementById('c-out');
@@ -962,6 +966,7 @@
           captura.append('entry.850358149', wa);
           captura.append('entry.1252723993', ciudad);
           captura.append('entry.669194670', vende);
+          captura.append('entry.922628680', origenCaptura);
           fetch('https://docs.google.com/forms/d/e/1FAIpQLSdaG5NFq8XGqut37LkHfuj1cH-YOxzbbsBgU-XAF3NQJSZWmw/formResponse', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: captura.toString() }).catch(function(){});
           window.open('https://wa.me/529981964901?text=' + encodeURIComponent(msg), '_blank', 'noopener');
         });
