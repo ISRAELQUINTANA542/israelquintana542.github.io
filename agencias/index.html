@@ -274,6 +274,7 @@
         border:2px solid #D8E2E8; border-radius:14px; padding:12px 14px; min-height:52px; color:var(--navy); background:var(--cream-2);
       }
       form.reg input:focus{ outline:none; border-color:var(--turq); }
+      form.reg .field-help{ display:block; margin-top:7px; font-size:.86rem; font-weight:700; color:var(--muted); line-height:1.4; }
       .btn{
         grid-column:1 / -1; border:none; cursor:pointer; border-radius:999px;
         background:var(--navy); color:#fff; font:inherit; font-weight:900; font-size:1.15rem;
@@ -773,6 +774,7 @@
           </label>
           <label>WhatsApp
             <input name="whatsapp" type="tel" autocomplete="tel" placeholder="998 000 0000" required />
+            <span class="field-help">Debe ser un número con WhatsApp activo: con ese número creamos el grupo donde atendemos las reservaciones de tu agencia.</span>
           </label>
           <label>Ciudad
             <input name="ciudad" type="text" autocomplete="address-level2" placeholder="Ej. Guadalajara" required />
@@ -945,7 +947,7 @@
             + 'Me registré en ICONNECTIONS CANCÚN y solicito la creación de mi grupo de reservaciones. '
             + 'Ciudad: ' + ciudad + '. '
             + 'Vendemos hoy: ' + vende + '.';
-          ok.textContent = '✓ ' + agencia + ' — se abrirá tu WhatsApp con tu solicitud ya escrita, lista para enviarla a nuestro equipo. Al recibirla, creamos tu grupo de reservaciones.';
+          ok.textContent = '✓ ' + agencia + ' — se abrirá tu WhatsApp con tu solicitud ya escrita, lista para enviarla a nuestro equipo. Al recibirla, creamos tu grupo de reservaciones. Si el número que registraste no tiene WhatsApp, escríbenos al 998 196 4901 con un número que sí tenga, para poder crear tu grupo.';
           ok.classList.add('show');
           var captura = new URLSearchParams();
           captura.append('entry.1121848415', agencia);
